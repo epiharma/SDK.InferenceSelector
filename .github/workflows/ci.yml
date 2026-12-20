@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  verify:
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev,ml,yaml]"
+      - run: python -c "import yaml; from scipy.sparse import csr_matrix; from sklearn.linear_model import LogisticRegression"
+      - run: python -m pytest --cov=inference_selector --cov-report=term-missing
+      - run: python -m ruff check .
+      - run: python -m mypy src/inference_selector
+      - run: python -m build
+      - run: |
+          python -m venv "$RUNNER_TEMP/inference-selector-wheel"
+          "$RUNNER_TEMP/inference-selector-wheel/bin/python" -m pip install dist/inference_selector-*.whl
+          "$RUNNER_TEMP/inference-selector-wheel/bin/inference-selector" --version
+          "$RUNNER_TEMP/inference-selector-wheel/bin/inference-selector" route --prompt "Translate to English" --models examples/models.json

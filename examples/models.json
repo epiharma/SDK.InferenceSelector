@@ -1,0 +1,25 @@
+[
+  {
+    "id": "demo-instant", "provider": "gateway-a", "reasoning_level": "instant",
+    "reasoning_capacity": 0.30, "capability_score": 0.32, "cost_index": 1,
+    "context_window": 8192, "max_output_tokens": 1024, "estimated_latency_ms": 240
+  },
+  {
+    "id": "demo-medium", "provider": "gateway-a", "reasoning_level": "medium",
+    "reasoning_capacity": 0.60, "capability_score": 0.62, "cost_index": 2,
+    "context_window": 32768, "max_output_tokens": 2048, "estimated_latency_ms": 650,
+    "supported_tools": ["retrieve"]
+  },
+  {
+    "id": "demo-high", "provider": "gateway-b", "reasoning_level": "high",
+    "reasoning_capacity": 0.86, "capability_score": 0.87, "cost_index": 4,
+    "context_window": 65536, "max_output_tokens": 4096, "estimated_latency_ms": 1200,
+    "supported_modalities": ["text", "image"], "supported_tools": ["retrieve", "web_search"]
+  },
+  {
+    "id": "demo-extra-high", "provider": "gateway-b", "reasoning_level": "extra_high",
+    "reasoning_capacity": 1, "capability_score": 1, "cost_index": 8,
+    "context_window": 131072, "max_output_tokens": 8192, "estimated_latency_ms": 2600,
+    "supported_modalities": ["text", "image"], "supported_tools": ["retrieve", "web_search"]
+  }
+]
