@@ -13,7 +13,7 @@ from .capabilities import capability_rejections, suitability
 from .classifiers import Classifier, RuleClassifier
 from .classifiers.base import merge_requirements
 from .escalation import Direction, EscalationPolicy, ReassessmentSignals
-from .exceptions import NoEligibleModelError, ReassessmentError, InferenceSelectorError
+from .exceptions import InferenceSelectorError, NoEligibleModelError, ReassessmentError
 from .features import complexity_score
 from .feedback import DecisionRecord, ExecutionFeedback, FeedbackStore, MemoryFeedbackStore
 from .optimizer import COST_STRATEGIES, BuiltinOptimizer, Optimizer

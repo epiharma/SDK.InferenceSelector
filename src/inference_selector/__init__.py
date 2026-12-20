@@ -2,10 +2,10 @@
 
 from .escalation import EscalationPolicy, ReassessmentSignals
 from .exceptions import (
+    InferenceSelectorError,
     ModelRegistryError,
     NoEligibleModelError,
     ReassessmentError,
-    InferenceSelectorError,
     UnknownDecisionError,
 )
 from .policies import RoutingPolicy

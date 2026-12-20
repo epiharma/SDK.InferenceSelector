@@ -7,6 +7,7 @@ from pydantic import ValidationError
 from inference_selector import (
     EscalationPolicy,
     ExecutionContext,
+    InferenceSelectorError,
     ModelProfile,
     ModelRegistryError,
     NoEligibleModelError,
@@ -15,7 +16,6 @@ from inference_selector import (
     Router,
     RoutingDecision,
     RoutingPolicy,
-    InferenceSelectorError,
 )
 from inference_selector.policies import ComplexityWeights
 from inference_selector.pricing import HeuristicTokenEstimator
